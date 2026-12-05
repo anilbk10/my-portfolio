@@ -1,0 +1,48 @@
+# Anil BK
+
+> Anil BK (also written Anil B.K.) is a fourth-year Computer Engineering student at Pulchowk Campus, Institute of Engineering (IOE), Tribhuvan University, in Lalitpur, Nepal. He is Project Manager of LOCUS 2027, the annual technology festival organized by students of Pulchowk Campus, and an AWS Certified Solutions Architect – Associate. He builds full-stack web applications with the MERN stack and works with cloud computing and machine learning.
+
+Official website: https://www.anil-bk.com.np
+
+## Profile
+
+- Name: Anil BK (Anil B.K.)
+- Role: Computer Engineering student (4th year), Pulchowk Campus, IOE — B.E. 2023–present
+- Leadership: Project Manager, LOCUS 2027 (https://www.locus.com.np)
+- Location: Lalitpur, Nepal (from Arghakhanchi, Nepal)
+- Interests: full-stack web development, cloud computing (AWS), machine learning
+
+## Education
+
+- B.E. in Computer Engineering — Pulchowk Campus, IOE, Lalitpur (2023–present)
+- +2 Computer Science — Siddhartha Secondary School, Butwal (2020–2022)
+- Schooling — Sarada Secondary School, Arghakhanchi (2007–2020)
+
+## Certifications
+
+- AWS Certified Solutions Architect – Associate — Amazon Web Services (issued July 19, 2025)
+- Coding & Programming — Samsung Innovation Campus (issued June 26, 2025)
+- Supervised Machine Learning: Regression and Classification — DeepLearning.AI & Stanford University via Coursera (issued May 22, 2025)
+- Delta (Full Stack Web Development) — Apna College
+
+## Skills
+
+- Languages: JavaScript, TypeScript, Python, C++, Java, C
+- Web: React, Node.js, Express.js, Nest.js, MongoDB, Flask, Tailwind CSS, Bootstrap, HTML/CSS
+- Cloud: AWS
+
+## Projects
+
+- [Hotel Booking Web App](https://hotelhub-86n8.onrender.com/listings): full-stack MVC app for listing and reviewing hotels (Node.js, Express, MongoDB, Passport.js)
+- [Nepal Forms Assistant](https://github.com/anilbk10/ease_form): Chrome extension that auto-fills Nepali government forms with bilingual support (JavaScript, Chrome API, Flask)
+- [AWS Solutions Architect Practice Exam](https://github.com/anilbk10/Solutions-Architect-Practice-Exam): React quiz app for practising the AWS Solutions Architect – Associate exam
+- IMS System: inventory management system (MERN stack)
+
+## Official profiles
+
+- Website: https://www.anil-bk.com.np
+- GitHub: https://github.com/anilbk10
+- LinkedIn: https://www.linkedin.com/in/anilbk1
+- Facebook: https://www.facebook.com/anil.bk.0
+- Instagram: https://www.instagram.com/anilbk100/
+- Contact: see the "Get In Touch" section of https://www.anil-bk.com.np
