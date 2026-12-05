@@ -88,11 +88,6 @@ export default function Home() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="space-y-7"
           >
-            <div className="flex items-center gap-3">
-              <span className="h-px w-10 bg-accent" />
-              <span className="text-xs font-semibold tracking-[0.3em] uppercase text-accent">Portfolio · 2026</span>
-            </div>
-
             <div>
               <p className="text-lg text-muted-foreground mb-2">Hello, I'm</p>
               <h1 className="text-6xl md:text-7xl lg:text-8xl font-display font-semibold text-primary leading-[0.95]">
@@ -147,8 +142,8 @@ export default function Home() {
             className="relative mx-auto w-full max-w-[22rem] md:max-w-[26rem]"
           >
             {/* Offset gold frame */}
-            <div className="absolute inset-0 translate-x-5 translate-y-5 rounded-t-[13rem] rounded-b-3xl border-2 border-gold-soft" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[13rem] rounded-b-3xl bg-secondary shadow-2xl shadow-primary/25 ring-8 ring-card">
+            <div className="absolute inset-0 translate-x-5 translate-y-5 rounded-3xl border-2 border-gold-soft" />
+            <div className="relative aspect-square overflow-hidden rounded-3xl bg-secondary shadow-2xl shadow-primary/25 ring-8 ring-card">
               <img
                 src="/images/anil-bk.jpg"
                 alt="Portrait of Anil BK"
@@ -162,14 +157,14 @@ export default function Home() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.6, duration: 0.6 }}
-              className="absolute -left-6 md:-left-12 bottom-16 flex items-center gap-3 rounded-2xl bg-card/95 backdrop-blur px-4 py-3 shadow-xl border border-border"
+              className="absolute -left-6 md:-left-12 bottom-16 flex items-center gap-2 rounded-xl bg-card/95 backdrop-blur px-3 py-2 shadow-lg border border-border"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-accent">
-                <Award className="w-5 h-5" />
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/15 text-accent">
+                <Award className="w-3.5 h-3.5" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-primary leading-tight">AWS Certified</p>
-                <p className="text-xs text-muted-foreground">Solutions Architect</p>
+                <p className="text-xs font-semibold text-primary leading-tight">AWS Certified</p>
+                <p className="text-[10px] text-muted-foreground">Solutions Architect</p>
               </div>
             </motion.div>
 
@@ -177,14 +172,14 @@ export default function Home() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
-              className="absolute -right-4 md:-right-8 top-16 flex items-center gap-3 rounded-2xl bg-card/95 backdrop-blur px-4 py-3 shadow-xl border border-border"
+              className="absolute -right-4 md:-right-8 top-16 flex items-center gap-2 rounded-xl bg-card/95 backdrop-blur px-3 py-2 shadow-lg border border-border"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <Code2 className="w-5 h-5" />
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <Code2 className="w-3.5 h-3.5" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-primary leading-tight">Full Stack</p>
-                <p className="text-xs text-muted-foreground">MERN · Cloud · ML</p>
+                <p className="text-xs font-semibold text-primary leading-tight">Full Stack</p>
+                <p className="text-[10px] text-muted-foreground">MERN · Cloud · ML</p>
               </div>
             </motion.div>
           </motion.div>
