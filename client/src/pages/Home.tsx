@@ -158,7 +158,10 @@ export default function Home() {
             <div className="relative aspect-square overflow-hidden rounded-3xl bg-secondary shadow-2xl shadow-primary/25 ring-8 ring-card">
               <img
                 src="/images/anil-bk.jpg"
-                alt="Portrait of Anil BK"
+                alt="Anil BK, Computer Engineering student at Pulchowk Campus, IOE"
+                width={999}
+                height={1250}
+                fetchPriority="high"
                 className="w-full h-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/25 via-transparent to-transparent" />
@@ -514,7 +517,7 @@ export default function Home() {
               className="border-2 border-accent p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
-                <img src="/images/aws.jpeg" alt="AWS Certified Solutions Architect Certificate" className="w-full h-40 object-cover rounded-lg" />
+                <img loading="lazy" decoding="async" src="/images/aws.jpeg" alt="AWS Certified Solutions Architect Certificate" className="w-full h-40 object-cover rounded-lg" />
                 <div className="flex-1">
                   <div className="flex items-start gap-3 mb-2">
                     <Award className="w-6 h-6 text-accent flex-shrink-0 mt-0.5" />
@@ -534,7 +537,7 @@ export default function Home() {
               className="border-2 border-primary/20 p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
-                <img src="/images/delta.png" alt="Delta Full Stack Web Development Certificate" className="w-full h-40 object-cover rounded-lg" />
+                <img loading="lazy" decoding="async" src="/images/delta.jpg" alt="Delta Full Stack Web Development Certificate" className="w-full h-40 object-cover rounded-lg" />
                 <div className="flex-1">
                   <div className="flex items-start gap-3 mb-2">
                     <Briefcase className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
@@ -556,7 +559,7 @@ export default function Home() {
               className="border-2 border-accent p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
-                <img src="/images/sic.jpeg" alt="Samsung Innovation Campus Certificate" className="w-full h-40 object-cover rounded-lg" />
+                <img loading="lazy" decoding="async" src="/images/sic.jpeg" alt="Samsung Innovation Campus Certificate" className="w-full h-40 object-cover rounded-lg" />
                 <div className="flex-1">
                   <div className="flex items-start gap-3 mb-2">
                     <Code2 className="w-6 h-6 text-accent flex-shrink-0 mt-0.5" />
@@ -579,7 +582,7 @@ export default function Home() {
               className="border-2 border-primary/20 p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
-                <img src="/images/supervised.png" alt="Supervised Machine Learning Certificate" className="w-full h-40 object-cover rounded-lg" />
+                <img loading="lazy" decoding="async" src="/images/supervised.jpg" alt="Supervised Machine Learning Certificate" className="w-full h-40 object-cover rounded-lg" />
                 <div className="flex-1">
                   <div className="flex items-start gap-3 mb-2">
                     <Award className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
@@ -725,7 +728,7 @@ export default function Home() {
             
             {selectedCertificate === 'aws' && (
               <div className="p-6">
-                <img src="/images/aws.jpeg" alt="AWS Certificate" className="w-full h-auto rounded-lg mb-6" />
+                <img loading="lazy" decoding="async" src="/images/aws.jpeg" alt="AWS Certificate" className="w-full h-auto rounded-lg mb-6" />
                 <h2 className="text-3xl font-bold font-display text-primary mb-3">AWS Certified Solutions Architect – Associate</h2>
                 <p className="text-lg text-accent font-semibold mb-4">Amazon Web Services (AWS)</p>
                 <p className="text-muted-foreground mb-4">Issued: July 19, 2025</p>
@@ -737,7 +740,7 @@ export default function Home() {
 
             {selectedCertificate === 'ml' && (
               <div className="p-6">
-                <img src="/images/supervised.png" alt="Machine Learning Certificate" className="w-full h-auto rounded-lg mb-6" />
+                <img loading="lazy" decoding="async" src="/images/supervised.jpg" alt="Machine Learning Certificate" className="w-full h-auto rounded-lg mb-6" />
                 <h2 className="text-3xl font-bold font-display text-primary mb-3">Supervised Machine Learning: Regression and Classification</h2>
                 <p className="text-lg text-accent font-semibold mb-4">DeepLearning.AI & Stanford University (via Coursera)</p>
                 <p className="text-muted-foreground mb-4">Issued: May 22, 2025</p>
@@ -749,7 +752,7 @@ export default function Home() {
 
             {selectedCertificate === 'samsung' && (
               <div className="p-6">
-                <img src="/images/sic.jpeg" alt="Samsung Certificate" className="w-full h-auto rounded-lg mb-6" />
+                <img loading="lazy" decoding="async" src="/images/sic.jpeg" alt="Samsung Certificate" className="w-full h-auto rounded-lg mb-6" />
                 <h2 className="text-3xl font-bold font-display text-primary mb-3">Coding & Programming</h2>
                 <p className="text-lg text-accent font-semibold mb-4">Samsung Innovation Campus</p>
                 <p className="text-muted-foreground mb-4">Issued: June 26, 2025</p>
@@ -761,7 +764,7 @@ export default function Home() {
 
             {selectedCertificate === 'delta' && (
               <div className="p-6">
-                <img src="/images/delta.png" alt="Delta Certificate" className="w-full h-auto rounded-lg mb-6" />
+                <img loading="lazy" decoding="async" src="/images/delta.jpg" alt="Delta Certificate" className="w-full h-auto rounded-lg mb-6" />
                 <h2 className="text-3xl font-bold font-display text-primary mb-3">Delta (Full Stack Web Development)</h2>
                 <p className="text-lg text-accent font-semibold mb-4">Apna College</p>
                 <p className="text-foreground text-lg leading-relaxed">
