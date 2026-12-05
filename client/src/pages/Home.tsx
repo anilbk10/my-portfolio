@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Github, Linkedin, Mail, ExternalLink, Award, BookOpen, Code2, Briefcase, X, ArrowRight, MapPin, Users } from "lucide-react";
+import { Github, Linkedin, Mail, ExternalLink, Award, BookOpen, Code2, Briefcase, X, ArrowRight, MapPin, Users, Facebook, Instagram } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -124,7 +124,7 @@ export default function Home() {
               </Button>
             </div>
 
-            <div className="flex items-center gap-5 pt-2">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
               <a href="https://github.com/anilbk10" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2.5 rounded-full border border-border text-primary hover:text-accent hover:border-accent transition-colors">
                 <Github className="w-5 h-5" />
               </a>
@@ -133,6 +133,12 @@ export default function Home() {
               </a>
               <a href="mailto:abk33916@gmail.com" aria-label="Email" className="p-2.5 rounded-full border border-border text-primary hover:text-accent hover:border-accent transition-colors">
                 <Mail className="w-5 h-5" />
+              </a>
+              <a href="https://www.facebook.com/anil.bk.0" target="_blank" rel="noopener noreferrer me" aria-label="Facebook" className="p-2.5 rounded-full border border-border text-primary hover:text-accent hover:border-accent transition-colors">
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a href="https://www.instagram.com/anilbk100/" target="_blank" rel="noopener noreferrer me" aria-label="Instagram" className="p-2.5 rounded-full border border-border text-primary hover:text-accent hover:border-accent transition-colors">
+                <Instagram className="w-5 h-5" />
               </a>
               <span className="flex items-center gap-1.5 text-sm text-muted-foreground ml-1">
                 <MapPin className="w-4 h-4" /> Lalitpur, Nepal
@@ -600,7 +606,7 @@ export default function Home() {
             I'm always interested in hearing about new opportunities and exciting projects. Feel free to reach out through any of these channels!
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mb-12">
             <a 
               href="mailto:abk33916@gmail.com"
               className="group p-6 bg-card border-2 border-primary/20 rounded-lg hover:border-accent hover:shadow-lg transition-all"
@@ -630,6 +636,26 @@ export default function Home() {
               <Github className="w-8 h-8 text-accent mb-3 group-hover:scale-110 transition-transform" />
               <h3 className="font-semibold text-primary mb-1">GitHub</h3>
               <p className="text-sm text-muted-foreground">anilbk10</p>
+            </a>
+            <a 
+              href="https://www.facebook.com/anil.bk.0"
+              target="_blank"
+              rel="noopener noreferrer me"
+              className="group p-6 bg-card border-2 border-primary/20 rounded-lg hover:border-accent hover:shadow-lg transition-all"
+            >
+              <Facebook className="w-8 h-8 text-accent mb-3 group-hover:scale-110 transition-transform" />
+              <h3 className="font-semibold text-primary mb-1">Facebook</h3>
+              <p className="text-sm text-muted-foreground">anil.bk.0</p>
+            </a>
+            <a 
+              href="https://www.instagram.com/anilbk100/"
+              target="_blank"
+              rel="noopener noreferrer me"
+              className="group p-6 bg-card border-2 border-primary/20 rounded-lg hover:border-accent hover:shadow-lg transition-all"
+            >
+              <Instagram className="w-8 h-8 text-accent mb-3 group-hover:scale-110 transition-transform" />
+              <h3 className="font-semibold text-primary mb-1">Instagram</h3>
+              <p className="text-sm text-muted-foreground">@anilbk100</p>
             </a>
           </div>
 
@@ -667,8 +693,14 @@ export default function Home() {
             <a href="https://www.linkedin.com/in/anilbk1" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
               <Linkedin className="w-5 h-5" />
             </a>
-            <a href="mailto:abk33916@gmail.com" className="hover:opacity-80 transition-opacity">
+            <a href="mailto:abk33916@gmail.com" aria-label="Email" className="hover:opacity-80 transition-opacity">
               <Mail className="w-5 h-5" />
+            </a>
+            <a href="https://www.facebook.com/anil.bk.0" target="_blank" rel="noopener noreferrer me" aria-label="Facebook" className="hover:opacity-80 transition-opacity">
+              <Facebook className="w-5 h-5" />
+            </a>
+            <a href="https://www.instagram.com/anilbk100/" target="_blank" rel="noopener noreferrer me" aria-label="Instagram" className="hover:opacity-80 transition-opacity">
+              <Instagram className="w-5 h-5" />
             </a>
           </div>
         </div>
