@@ -1,14 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Github, Linkedin, Mail, ExternalLink, Award, BookOpen, Code2, Briefcase, Download, X } from "lucide-react";
+import { Github, Linkedin, Mail, ExternalLink, Award, BookOpen, Code2, Briefcase, X, ArrowRight, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
 import { useState } from "react";
 
 /**
- * Design Philosophy: Modern Tech Minimalism
- * - Clean geometric layouts with strategic asymmetry
- * - Emphasis on whitespace and breathing room
- * - Deep slate blue (#1e3a5f) primary with vibrant cyan (#00d9ff) accents
- * - Smooth hover effects and scroll-triggered animations
+ * Design: Premium cream
+ * - Warm ivory surfaces, espresso ink (#2f2622), antique-gold accent (#9a6b2f)
+ * - Playfair Display headings over Inter body text
+ * - Hero portrait in an arched frame with floating badges
  */
 
 export default function Home() {
@@ -63,9 +63,9 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Navigation Bar */}
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-border">
+      <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
         <div className="container flex items-center justify-between py-4">
-          <div className="text-2xl font-bold font-poppins text-primary">Anil BK</div>
+          <div className="text-2xl font-semibold font-display text-primary">Anil <span className="italic text-accent">BK</span></div>
           <div className="hidden md:flex gap-8">
             <button onClick={() => scrollToSection("about")} className="text-sm font-medium hover:text-accent transition-colors">About</button>
             <button onClick={() => scrollToSection("skills")} className="text-sm font-medium hover:text-accent transition-colors">Skills</button>
@@ -76,59 +76,118 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-        <div 
-          className="absolute inset-0 z-0"
-          style={{
-            backgroundImage: "url('/images/hero-bg.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-        <div className="absolute inset-0 bg-white/40 z-1" />
-        
-        <div className="container relative z-10 grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
+      <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-grain">
+        {/* Soft warm glows */}
+        <div className="pointer-events-none absolute -top-32 -left-32 w-[32rem] h-[32rem] rounded-full bg-gold-soft/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-40 right-0 w-[36rem] h-[36rem] rounded-full bg-secondary blur-3xl" />
+
+        <div className="container relative z-10 grid md:grid-cols-[1.1fr_0.9fr] gap-14 lg:gap-20 items-center py-16">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="space-y-7"
+          >
+            <div className="flex items-center gap-3">
+              <span className="h-px w-10 bg-accent" />
+              <span className="text-xs font-semibold tracking-[0.3em] uppercase text-accent">Portfolio · 2026</span>
+            </div>
+
             <div>
-              <h1 className="text-5xl md:text-6xl font-bold font-poppins text-primary leading-tight">
-                Anil BK
+              <p className="text-lg text-muted-foreground mb-2">Hello, I'm</p>
+              <h1 className="text-6xl md:text-7xl lg:text-8xl font-display font-semibold text-primary leading-[0.95]">
+                Anil <span className="italic text-accent">BK</span>
               </h1>
-              <p className="text-2xl md:text-3xl font-poppins font-semibold text-accent mt-2">
-                Third Year Computer Engineering Student
+              <p className="text-xl md:text-2xl font-display text-primary/80 mt-5">
+                Fourth Year Computer Engineering Student
               </p>
             </div>
-            
-            <p className="text-lg text-foreground/80 max-w-lg leading-relaxed">
-I focus on designing and developing efficient, scalable, and user-centric software solutions using modern technologies, with an emphasis on functionality, performance, and clean user experience.
+
+            <p className="text-lg text-foreground/75 max-w-lg leading-relaxed">
+              I focus on designing and developing efficient, scalable, and user-centric software solutions using modern technologies, with an emphasis on functionality, performance, and clean user experience.
             </p>
 
-            <div className="flex gap-4 flex-wrap">
-              <Button 
+            <div className="flex gap-4 flex-wrap pt-1">
+              <Button
                 onClick={() => scrollToSection("projects")}
-                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+                className="h-12 px-7 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg shadow-primary/20"
               >
-                View My Projects
+                View My Projects <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
-              <a href="https://github.com/anilbk10" target="_blank" rel="noopener noreferrer">
-                <Button 
-                  variant="outline"
-                  className="border-primary text-primary hover:bg-primary/5"
-                >
-                  <Github className="w-4 h-4 mr-2" />
-                  GitHub
-                </Button>
-              </a>
+              <Button
+                onClick={() => scrollToSection("contact")}
+                variant="outline"
+                className="h-12 px-7 rounded-full border-primary/30 bg-transparent text-primary hover:bg-primary/5"
+              >
+                Get In Touch
+              </Button>
             </div>
-          </div>
 
-          <div className="hidden md:flex justify-end">
-            <div className="relative w-80 h-80 bg-gradient-to-br from-accent/20 to-primary/20 rounded-lg border-2 border-accent/30 flex items-center justify-center">
-              <div className="text-center">
-                <Code2 className="w-24 h-24 text-accent mx-auto mb-4" />
-                <p className="text-primary font-semibold">Full Stack Development</p>
-              </div>
+            <div className="flex items-center gap-5 pt-2">
+              <a href="https://github.com/anilbk10" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2.5 rounded-full border border-border text-primary hover:text-accent hover:border-accent transition-colors">
+                <Github className="w-5 h-5" />
+              </a>
+              <a href="https://www.linkedin.com/in/anilbk1" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2.5 rounded-full border border-border text-primary hover:text-accent hover:border-accent transition-colors">
+                <Linkedin className="w-5 h-5" />
+              </a>
+              <a href="mailto:abk33916@gmail.com" aria-label="Email" className="p-2.5 rounded-full border border-border text-primary hover:text-accent hover:border-accent transition-colors">
+                <Mail className="w-5 h-5" />
+              </a>
+              <span className="flex items-center gap-1.5 text-sm text-muted-foreground ml-1">
+                <MapPin className="w-4 h-4" /> Lalitpur, Nepal
+              </span>
             </div>
-          </div>
+          </motion.div>
+
+          {/* Portrait */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
+            className="relative mx-auto w-full max-w-[22rem] md:max-w-[26rem]"
+          >
+            {/* Offset gold frame */}
+            <div className="absolute inset-0 translate-x-5 translate-y-5 rounded-t-[13rem] rounded-b-3xl border-2 border-gold-soft" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[13rem] rounded-b-3xl bg-secondary shadow-2xl shadow-primary/25 ring-8 ring-card">
+              <img
+                src="/images/anil-bk.jpg"
+                alt="Portrait of Anil BK"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/25 via-transparent to-transparent" />
+            </div>
+
+            {/* Floating badges */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+              className="absolute -left-6 md:-left-12 bottom-16 flex items-center gap-3 rounded-2xl bg-card/95 backdrop-blur px-4 py-3 shadow-xl border border-border"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-accent">
+                <Award className="w-5 h-5" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-primary leading-tight">AWS Certified</p>
+                <p className="text-xs text-muted-foreground">Solutions Architect</p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
+              className="absolute -right-4 md:-right-8 top-16 flex items-center gap-3 rounded-2xl bg-card/95 backdrop-blur px-4 py-3 shadow-xl border border-border"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <Code2 className="w-5 h-5" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-primary leading-tight">Full Stack</p>
+                <p className="text-xs text-muted-foreground">MERN · Cloud · ML</p>
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -136,19 +195,19 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
       <section id="about" className="py-20 bg-secondary/30">
         <div className="container">
           <div className="max-w-4xl">
-            <h2 className="text-4xl font-bold font-poppins text-primary mb-8">About Me</h2>
+            <h2 className="text-4xl font-bold font-display text-primary mb-8">About Me</h2>
             
             <div className="grid md:grid-cols-2 gap-12">
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-semibold font-poppins text-primary mb-3">Background</h3>
+                  <h3 className="text-xl font-semibold font-display text-primary mb-3">Background</h3>
                   <p className="text-foreground/80 leading-relaxed">
-                  I’m a Third Year Computer Engineering student at Pulchowk Campus, IOE, passionate about developing efficient and user-centric software solutions. My interests include modern web development, machine learning, and cloud computing, with a focus on building scalable, reliable, and visually refined applications.                  
+                  I’m a Fourth Year Computer Engineering student at Pulchowk Campus, IOE, passionate about developing efficient and user-centric software solutions. My interests include modern web development, machine learning, and cloud computing, with a focus on building scalable, reliable, and visually refined applications.                  
                   </p>
                 </div>
 
                 {/* <div>
-                  <h3 className="text-xl font-semibold font-poppins text-primary mb-3">My Approach</h3>
+                  <h3 className="text-xl font-semibold font-display text-primary mb-3">My Approach</h3>
                   <p className="text-foreground/80 leading-relaxed">
                     I focus on creating simple, efficient, and user-friendly solutions. I use modern tools like the MERN stack to build applications that solve real problems while maintaining clean, maintainable code.
                   </p>
@@ -156,8 +215,8 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
               </div>
 
               <div className="space-y-6">
-                <div className="bg-white rounded-lg p-6 border border-border">
-                  <h3 className="text-lg font-semibold font-poppins text-primary mb-4">Education Timeline</h3>
+                <div className="bg-card rounded-lg p-6 border border-border">
+                  <h3 className="text-lg font-semibold font-display text-primary mb-4">Education Timeline</h3>
                   <div className="space-y-4">
                     <div className="border-l-4 border-accent pl-4">
                       <p className="font-semibold text-foreground">Bachelor's in Computer Engineering</p>
@@ -174,8 +233,8 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                   </div>
                 </div>
 
-                {/* <div className="bg-white rounded-lg p-6 border border-border">
-                  <h3 className="text-lg font-semibold font-poppins text-primary mb-4">Contact Info</h3>
+                {/* <div className="bg-card rounded-lg p-6 border border-border">
+                  <h3 className="text-lg font-semibold font-display text-primary mb-4">Contact Info</h3>
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center gap-2">
                       <Mail className="w-4 h-4 text-accent" />
@@ -196,13 +255,13 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
       {/* Education Section */}
       <section className="py-20">
         <div className="container">
-          <h2 className="text-4xl font-bold font-poppins text-primary mb-12">Education Details</h2>
+          <h2 className="text-4xl font-bold font-display text-primary mb-12">Education Details</h2>
           
           <Card className="border-2 border-primary/20 p-8 hover:shadow-lg transition-shadow">
             <div className="flex items-start gap-4">
               <BookOpen className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
               <div className="flex-1">
-                <h3 className="text-2xl font-semibold font-poppins text-primary">B.E in Computer Engineering</h3>
+                <h3 className="text-2xl font-semibold font-display text-primary">B.E in Computer Engineering</h3>
                 <p className="text-accent font-semibold mt-1">Pulchowk Campus, Lalitpur, IOE</p>
                 <p className="text-muted-foreground mt-2">2023 - Currently Pursuing</p>
                 
@@ -236,11 +295,11 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
       {/* Skills Section */}
       <section id="skills" className="py-20 bg-secondary/30">
         <div className="container">
-          <h2 className="text-4xl font-bold font-poppins text-primary mb-12">Skills & Technologies</h2>
+          <h2 className="text-4xl font-bold font-display text-primary mb-12">Skills & Technologies</h2>
           
           <div className="grid md:grid-cols-2 gap-12">
             <div>
-              <h3 className="text-2xl font-semibold font-poppins text-primary mb-6">Technology Stack</h3>
+              <h3 className="text-2xl font-semibold font-display text-primary mb-6">Technology Stack</h3>
               <div className="space-y-6">
                      <div>
                   <div className="flex justify-between items-center mb-2">
@@ -301,9 +360,9 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
             </div>
 
             <div>
-              <h3 className="text-2xl font-semibold font-poppins text-primary mb-6">Attributes & Soft Skills</h3>
+              <h3 className="text-2xl font-semibold font-display text-primary mb-6">Attributes & Soft Skills</h3>
               <div className="space-y-4">
-                <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-border hover:shadow-md transition-shadow">
+                <div className="flex items-start gap-4 p-4 bg-card rounded-lg border border-border hover:shadow-md transition-shadow">
                   <span className="text-accent text-2xl">→</span>
                   <div>
                     <p className="font-semibold text-foreground">Problem-Solving Skills</p>
@@ -311,7 +370,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-border hover:shadow-md transition-shadow">
+                <div className="flex items-start gap-4 p-4 bg-card rounded-lg border border-border hover:shadow-md transition-shadow">
                   <span className="text-accent text-2xl">→</span>
                   <div>
                     <p className="font-semibold text-foreground">Team-Oriented & Collaborative</p>
@@ -319,7 +378,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-border hover:shadow-md transition-shadow">
+                <div className="flex items-start gap-4 p-4 bg-card rounded-lg border border-border hover:shadow-md transition-shadow">
                   <span className="text-accent text-2xl">→</span>
                   <div>
                     <p className="font-semibold text-foreground">Good Communication Skills</p>
@@ -327,7 +386,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-border hover:shadow-md transition-shadow">
+                <div className="flex items-start gap-4 p-4 bg-card rounded-lg border border-border hover:shadow-md transition-shadow">
                   <span className="text-accent text-2xl">→</span>
                   <div>
                     <p className="font-semibold text-foreground">Quick Learner</p>
@@ -343,7 +402,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
       {/* Projects Section */}
       <section id="projects" className="py-20">
         <div className="container">
-          <h2 className="text-4xl font-bold font-poppins text-primary mb-12">Featured Projects</h2>
+          <h2 className="text-4xl font-bold font-display text-primary mb-12">Featured Projects</h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
             {projects.map((project, index) => {
@@ -354,7 +413,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                     <IconComponent className="w-16 h-16 text-accent/50 group-hover:scale-110 transition-transform" />
                   </div>
                   <div className="p-6 flex flex-col flex-1">
-                    <h3 className="text-xl font-semibold font-poppins text-primary mb-2">
+                    <h3 className="text-xl font-semibold font-display text-primary mb-2">
                       {project.title}
                     </h3>
                     <p className="text-muted-foreground text-sm mb-4 flex-1">
@@ -390,7 +449,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
 
           {/* Other Projects */}
           <div>
-            <h3 className="text-2xl font-semibold font-poppins text-primary mb-6">Other Projects</h3>
+            <h3 className="text-2xl font-semibold font-display text-primary mb-6">Other Projects</h3>
             <div className="grid md:grid-cols-3 gap-6">
               {otherProjects.map((proj, index) => (
                 <Card key={index} className="border-2 border-primary/20 p-6 hover:shadow-lg transition-shadow text-center">
@@ -407,13 +466,13 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
       {/* Certifications Section */}
       <section className="py-20 bg-secondary/30">
         <div className="container">
-          <h2 className="text-4xl font-bold font-poppins text-primary mb-12">Certifications & Achievements</h2>
+          <h2 className="text-4xl font-bold font-display text-primary mb-12">Certifications & Achievements</h2>
           
           <div className="grid md:grid-cols-2 gap-6">
             {/* AWS Certified Solutions Architect */}
             <Card 
               onClick={() => setSelectedCertificate('aws')}
-              className="border-2 border-accent p-6 bg-white hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
+              className="border-2 border-accent p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
                 <img src="/images/aws.jpeg" alt="AWS Certified Solutions Architect Certificate" className="w-full h-40 object-cover rounded-lg" />
@@ -421,7 +480,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                   <div className="flex items-start gap-3 mb-2">
                     <Award className="w-6 h-6 text-accent flex-shrink-0 mt-0.5" />
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold font-poppins text-primary">AWS Certified Solutions Architect – Associate</h3>
+                      <h3 className="text-lg font-semibold font-display text-primary">AWS Certified Solutions Architect – Associate</h3>
                       <p className="text-accent font-semibold text-sm mt-0.5">Amazon Web Services (AWS)</p>
                     </div>
                   </div>
@@ -433,7 +492,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                        {/* Delta Full Stack Web Development */}
             <Card 
               onClick={() => setSelectedCertificate('delta')}
-              className="border-2 border-primary/20 p-6 bg-white hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
+              className="border-2 border-primary/20 p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
                 <img src="/images/delta.png" alt="Delta Full Stack Web Development Certificate" className="w-full h-40 object-cover rounded-lg" />
@@ -441,7 +500,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                   <div className="flex items-start gap-3 mb-2">
                     <Briefcase className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold font-poppins text-primary">Delta (Full Stack Web Development)</h3>
+                      <h3 className="text-lg font-semibold font-display text-primary">Delta (Full Stack Web Development)</h3>
                       <p className="text-primary font-semibold text-sm mt-0.5">Apna College</p>
                     </div>
                   </div>
@@ -455,7 +514,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
             {/* Samsung Coding & Programming */}
             <Card 
               onClick={() => setSelectedCertificate('samsung')}
-              className="border-2 border-accent p-6 bg-white hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
+              className="border-2 border-accent p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
                 <img src="/images/sic.jpeg" alt="Samsung Innovation Campus Certificate" className="w-full h-40 object-cover rounded-lg" />
@@ -463,7 +522,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                   <div className="flex items-start gap-3 mb-2">
                     <Code2 className="w-6 h-6 text-accent flex-shrink-0 mt-0.5" />
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold font-poppins text-primary">Coding & Programming</h3>
+                      <h3 className="text-lg font-semibold font-display text-primary">Coding & Programming</h3>
                       <p className="text-accent font-semibold text-sm mt-0.5">Samsung Innovation Campus</p>
                     </div>
                   </div>
@@ -478,7 +537,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                {/* Supervised Machine Learning */}
             <Card 
               onClick={() => setSelectedCertificate('ml')}
-              className="border-2 border-primary/20 p-6 bg-white hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
+              className="border-2 border-primary/20 p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
                 <img src="/images/supervised.png" alt="Supervised Machine Learning Certificate" className="w-full h-40 object-cover rounded-lg" />
@@ -486,7 +545,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
                   <div className="flex items-start gap-3 mb-2">
                     <Award className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold font-poppins text-primary">Supervised Machine Learning: Regression and Classification</h3>
+                      <h3 className="text-lg font-semibold font-display text-primary">Supervised Machine Learning: Regression and Classification</h3>
                       <p className="text-primary font-semibold text-sm mt-0.5">DeepLearning.AI & Stanford University (via Coursera)</p>
                     </div>
                   </div>
@@ -502,7 +561,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
       {/* Contact Section */}
       <section id="contact" className="py-20">
         <div className="container max-w-2xl">
-          <h2 className="text-4xl font-bold font-poppins text-primary mb-8">Get In Touch</h2>
+          <h2 className="text-4xl font-bold font-display text-primary mb-8">Get In Touch</h2>
           
           <p className="text-lg text-foreground/80 mb-12">
             I'm always interested in hearing about new opportunities and exciting projects. Feel free to reach out through any of these channels!
@@ -511,7 +570,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             <a 
               href="mailto:abk33916@gmail.com"
-              className="group p-6 bg-white border-2 border-primary/20 rounded-lg hover:border-accent hover:shadow-lg transition-all"
+              className="group p-6 bg-card border-2 border-primary/20 rounded-lg hover:border-accent hover:shadow-lg transition-all"
             >
               <Mail className="w-8 h-8 text-accent mb-3 group-hover:scale-110 transition-transform" />
               <h3 className="font-semibold text-primary mb-1">Email</h3>
@@ -522,7 +581,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
               href="https://www.linkedin.com/in/anilbk1"
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-6 bg-white border-2 border-primary/20 rounded-lg hover:border-accent hover:shadow-lg transition-all"
+              className="group p-6 bg-card border-2 border-primary/20 rounded-lg hover:border-accent hover:shadow-lg transition-all"
             >
               <Linkedin className="w-8 h-8 text-accent mb-3 group-hover:scale-110 transition-transform" />
               <h3 className="font-semibold text-primary mb-1">LinkedIn</h3>
@@ -533,7 +592,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
               href="https://github.com/anilbk10"
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-6 bg-white border-2 border-primary/20 rounded-lg hover:border-accent hover:shadow-lg transition-all"
+              className="group p-6 bg-card border-2 border-primary/20 rounded-lg hover:border-accent hover:shadow-lg transition-all"
             >
               <Github className="w-8 h-8 text-accent mb-3 group-hover:scale-110 transition-transform" />
               <h3 className="font-semibold text-primary mb-1">GitHub</h3>
@@ -542,16 +601,16 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
           </div>
 
           <div className="bg-secondary/50 rounded-lg p-8 border border-border">
-            <h3 className="text-xl font-semibold font-poppins text-primary mb-4">Quick Contact</h3>
+            <h3 className="text-xl font-semibold font-display text-primary mb-4">Quick Contact</h3>
             <div className="space-y-4">
-              <div className="flex items-center gap-3 p-4 bg-white rounded-lg border border-border">
+              <div className="flex items-center gap-3 p-4 bg-card rounded-lg border border-border">
                 <span className="text-2xl">📱</span>
                 <div>
                   <p className="text-sm text-muted-foreground">Phone</p>
                   <p className="font-semibold text-foreground">9867525552</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-4 bg-white rounded-lg border border-border">
+              <div className="flex items-center gap-3 p-4 bg-card rounded-lg border border-border">
                 <span className="text-2xl">📍</span>
                 <div>
                   <p className="text-sm text-muted-foreground">Location</p>
@@ -589,20 +648,20 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
           onClick={() => setSelectedCertificate(null)}
         >
           <div 
-            className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-auto relative"
+            className="bg-card rounded-lg max-w-4xl w-full max-h-[90vh] overflow-auto relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedCertificate(null)}
-              className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-lg z-10 bg-white"
+              className="absolute top-4 right-4 p-2 hover:bg-secondary rounded-lg z-10 bg-card"
             >
-              <X className="w-6 h-6 text-gray-600" />
+              <X className="w-6 h-6 text-primary" />
             </button>
             
             {selectedCertificate === 'aws' && (
               <div className="p-6">
                 <img src="/images/aws.jpeg" alt="AWS Certificate" className="w-full h-auto rounded-lg mb-6" />
-                <h2 className="text-3xl font-bold font-poppins text-primary mb-3">AWS Certified Solutions Architect – Associate</h2>
+                <h2 className="text-3xl font-bold font-display text-primary mb-3">AWS Certified Solutions Architect – Associate</h2>
                 <p className="text-lg text-accent font-semibold mb-4">Amazon Web Services (AWS)</p>
                 <p className="text-muted-foreground mb-4">Issued: July 19, 2025</p>
                 <p className="text-foreground text-lg leading-relaxed">
@@ -614,7 +673,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
             {selectedCertificate === 'ml' && (
               <div className="p-6">
                 <img src="/images/supervised.png" alt="Machine Learning Certificate" className="w-full h-auto rounded-lg mb-6" />
-                <h2 className="text-3xl font-bold font-poppins text-primary mb-3">Supervised Machine Learning: Regression and Classification</h2>
+                <h2 className="text-3xl font-bold font-display text-primary mb-3">Supervised Machine Learning: Regression and Classification</h2>
                 <p className="text-lg text-accent font-semibold mb-4">DeepLearning.AI & Stanford University (via Coursera)</p>
                 <p className="text-muted-foreground mb-4">Issued: May 22, 2025</p>
                 <p className="text-foreground text-lg leading-relaxed">
@@ -626,7 +685,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
             {selectedCertificate === 'samsung' && (
               <div className="p-6">
                 <img src="/images/sic.jpeg" alt="Samsung Certificate" className="w-full h-auto rounded-lg mb-6" />
-                <h2 className="text-3xl font-bold font-poppins text-primary mb-3">Coding & Programming</h2>
+                <h2 className="text-3xl font-bold font-display text-primary mb-3">Coding & Programming</h2>
                 <p className="text-lg text-accent font-semibold mb-4">Samsung Innovation Campus</p>
                 <p className="text-muted-foreground mb-4">Issued: June 26, 2025</p>
                 <p className="text-foreground text-lg leading-relaxed">
@@ -638,7 +697,7 @@ I focus on designing and developing efficient, scalable, and user-centric softwa
             {selectedCertificate === 'delta' && (
               <div className="p-6">
                 <img src="/images/delta.png" alt="Delta Certificate" className="w-full h-auto rounded-lg mb-6" />
-                <h2 className="text-3xl font-bold font-poppins text-primary mb-3">Delta (Full Stack Web Development)</h2>
+                <h2 className="text-3xl font-bold font-display text-primary mb-3">Delta (Full Stack Web Development)</h2>
                 <p className="text-lg text-accent font-semibold mb-4">Apna College</p>
                 <p className="text-foreground text-lg leading-relaxed">
                   A comprehensive Full Stack Web Development program covering both front-end and back-end technologies. The curriculum focused on building end-to-end web applications using the MERN stack (MongoDB, Express.js, React, and Node.js) and modern web standards like HTML5 and CSS3.
