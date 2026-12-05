@@ -13,6 +13,20 @@ import { useState } from "react";
 
 export default function Home() {
   const [selectedCertificate, setSelectedCertificate] = useState<string | null>(null);
+  // Certificate cards open a modal: make them keyboard- and screen-reader-operable too.
+  const openCertificate = (id: string, label: string) => ({
+    role: "button" as const,
+    tabIndex: 0,
+    "aria-label": `View ${label} certificate`,
+    onClick: () => setSelectedCertificate(id),
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setSelectedCertificate(id);
+      }
+    },
+  });
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: "smooth" });
@@ -76,6 +90,7 @@ export default function Home() {
         </div>
       </nav>
 
+      <main>
       {/* Hero Section */}
       <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-grain">
         {/* Soft warm glows */}
@@ -83,12 +98,7 @@ export default function Home() {
         <div className="pointer-events-none absolute -bottom-40 right-0 w-[36rem] h-[36rem] rounded-full bg-secondary blur-3xl" />
 
         <div className="container relative z-10 grid md:grid-cols-[1.1fr_0.9fr] gap-14 lg:gap-20 items-center py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="space-y-7"
-          >
+          <div className="space-y-7">
             <div>
               <p className="text-lg text-muted-foreground mb-2">Hello, I'm</p>
               <h1 className="text-6xl md:text-7xl lg:text-8xl font-display font-semibold text-primary leading-[0.95]">
@@ -99,7 +109,7 @@ export default function Home() {
               </p>
               <p className="text-base text-muted-foreground mt-2">
                 at <a href="http://pcampus.edu.np" target="_blank" rel="noopener" className="underline decoration-gold-soft underline-offset-4 hover:text-accent transition-colors">Pulchowk Campus, IOE</a>
-                <span className="mx-2 text-gold-soft">·</span>
+                <span aria-hidden="true" className="mx-2 text-muted-foreground">·</span>
                 Project Manager at <a href="https://www.locus.com.np" target="_blank" rel="noopener" className="underline decoration-gold-soft underline-offset-4 hover:text-accent transition-colors">LOCUS 2027</a>
               </p>
             </div>
@@ -144,23 +154,20 @@ export default function Home() {
                 <MapPin className="w-4 h-4" /> Lalitpur, Nepal
               </span>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Portrait */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
-            className="relative mx-auto w-full max-w-[22rem] md:max-w-[26rem]"
-          >
+          {/* Portrait (no entrance fade: it is the largest element, so it must paint immediately) */}
+          <div className="relative mx-auto w-full max-w-[22rem] md:max-w-[26rem]">
             {/* Offset gold frame */}
             <div className="absolute inset-0 translate-x-5 translate-y-5 rounded-3xl border-2 border-gold-soft" />
             <div className="relative aspect-square overflow-hidden rounded-3xl bg-secondary shadow-2xl shadow-primary/25 ring-8 ring-card">
               <img
-                src="/images/anil-bk.jpg"
+                src="/images/anil-bk-640.jpg"
+                srcSet="/images/anil-bk-640.jpg 640w, /images/anil-bk.jpg 999w"
+                sizes="(min-width: 768px) 416px, 352px"
                 alt="Anil BK, Computer Engineering student at Pulchowk Campus, IOE"
-                width={999}
-                height={1250}
+                width={640}
+                height={801}
                 fetchPriority="high"
                 className="w-full h-full object-cover object-top"
               />
@@ -197,7 +204,7 @@ export default function Home() {
                 <p className="text-[10px] text-muted-foreground">MERN · Cloud · ML</p>
               </div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -472,16 +479,16 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="flex-1">
-                        <Button variant="outline" className="w-full border-accent text-accent hover:bg-accent/5">
+                      <Button asChild variant="outline" className="flex-1 border-accent text-accent hover:bg-accent/5">
+                        <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title}`}>
                           View <ExternalLink className="w-4 h-4 ml-2" />
-                        </Button>
-                      </a>
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex-1">
-                        <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5">
+                        </a>
+                      </Button>
+                      <Button asChild variant="outline" className="flex-1 border-primary text-primary hover:bg-primary/5">
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}>
                           GitHub <Github className="w-4 h-4 ml-2" />
-                        </Button>
-                      </a>
+                        </a>
+                      </Button>
                     </div>
                   </div>
                 </Card>
@@ -513,11 +520,11 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-6">
             {/* AWS Certified Solutions Architect */}
             <Card 
-              onClick={() => setSelectedCertificate('aws')}
+              {...openCertificate('aws', 'AWS Certified Solutions Architect')}
               className="border-2 border-accent p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
-                <img loading="lazy" decoding="async" src="/images/aws.jpeg" alt="AWS Certified Solutions Architect Certificate" className="w-full h-40 object-cover rounded-lg" />
+                <img loading="lazy" decoding="async" width={640} height={360} src="/images/thumbs/aws.jpg" alt="AWS Certified Solutions Architect Certificate" className="w-full h-40 object-cover rounded-lg" />
                 <div className="flex-1">
                   <div className="flex items-start gap-3 mb-2">
                     <Award className="w-6 h-6 text-accent flex-shrink-0 mt-0.5" />
@@ -533,11 +540,11 @@ export default function Home() {
             </Card>
                        {/* Delta Full Stack Web Development */}
             <Card 
-              onClick={() => setSelectedCertificate('delta')}
+              {...openCertificate('delta', 'Delta Full Stack Web Development')}
               className="border-2 border-primary/20 p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
-                <img loading="lazy" decoding="async" src="/images/delta.jpg" alt="Delta Full Stack Web Development Certificate" className="w-full h-40 object-cover rounded-lg" />
+                <img loading="lazy" decoding="async" width={640} height={360} src="/images/thumbs/delta.jpg" alt="Delta Full Stack Web Development Certificate" className="w-full h-40 object-cover rounded-lg" />
                 <div className="flex-1">
                   <div className="flex items-start gap-3 mb-2">
                     <Briefcase className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
@@ -555,11 +562,11 @@ export default function Home() {
 
             {/* Samsung Coding & Programming */}
             <Card 
-              onClick={() => setSelectedCertificate('samsung')}
+              {...openCertificate('samsung', 'Samsung Innovation Campus')}
               className="border-2 border-accent p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
-                <img loading="lazy" decoding="async" src="/images/sic.jpeg" alt="Samsung Innovation Campus Certificate" className="w-full h-40 object-cover rounded-lg" />
+                <img loading="lazy" decoding="async" width={640} height={360} src="/images/thumbs/sic.jpg" alt="Samsung Innovation Campus Certificate" className="w-full h-40 object-cover rounded-lg" />
                 <div className="flex-1">
                   <div className="flex items-start gap-3 mb-2">
                     <Code2 className="w-6 h-6 text-accent flex-shrink-0 mt-0.5" />
@@ -578,11 +585,11 @@ export default function Home() {
 
                {/* Supervised Machine Learning */}
             <Card 
-              onClick={() => setSelectedCertificate('ml')}
+              {...openCertificate('ml', 'Supervised Machine Learning')}
               className="border-2 border-primary/20 p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
             >
               <div className="flex flex-col h-full gap-4">
-                <img loading="lazy" decoding="async" src="/images/supervised.jpg" alt="Supervised Machine Learning Certificate" className="w-full h-40 object-cover rounded-lg" />
+                <img loading="lazy" decoding="async" width={640} height={360} src="/images/thumbs/supervised.jpg" alt="Supervised Machine Learning Certificate" className="w-full h-40 object-cover rounded-lg" />
                 <div className="flex-1">
                   <div className="flex items-start gap-3 mb-2">
                     <Award className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
@@ -684,16 +691,18 @@ export default function Home() {
         </div>
       </section>
 
+      </main>
+
       {/* Footer */}
       <footer className="bg-primary text-primary-foreground py-8">
         <div className="container text-center">
           <p className="mb-2">© 2026 Anil BK. All rights reserved.</p>
           <p className="text-sm opacity-80">Designed with care | Built with React & TailwindCSS</p>
           <div className="mt-4 flex justify-center gap-4">
-            <a href="https://github.com/anilbk10" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
+            <a href="https://github.com/anilbk10" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:opacity-80 transition-opacity">
               <Github className="w-5 h-5" />
             </a>
-            <a href="https://www.linkedin.com/in/anilbk1" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
+            <a href="https://www.linkedin.com/in/anilbk1" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:opacity-80 transition-opacity">
               <Linkedin className="w-5 h-5" />
             </a>
             <a href="mailto:abk33916@gmail.com" aria-label="Email" className="hover:opacity-80 transition-opacity">

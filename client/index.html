@@ -14,7 +14,7 @@
     <meta name="theme-color" content="#f6f0e4" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/images/anil-bk.jpg" />
-    <link rel="preload" as="image" href="/images/anil-bk.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/anil-bk-640.jpg" imagesrcset="/images/anil-bk-640.jpg 640w, /images/anil-bk.jpg 999w" imagesizes="(min-width: 768px) 416px, 352px" fetchpriority="high" />
 
     <!-- Open Graph (Facebook, LinkedIn, WhatsApp previews) -->
     <meta property="og:type" content="profile" />
@@ -86,7 +86,10 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Load fonts without blocking first paint -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" /></noscript>
   </head>
 
   <body>
