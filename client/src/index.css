@@ -122,6 +122,9 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-padding-top: 5rem; /* keep section headings clear of the sticky nav */
+  }
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }

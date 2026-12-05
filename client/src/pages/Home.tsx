@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Github, Linkedin, Mail, ExternalLink, Award, BookOpen, Code2, Briefcase, X, ArrowRight, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, ExternalLink, Award, BookOpen, Code2, Briefcase, X, ArrowRight, MapPin, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -68,6 +68,7 @@ export default function Home() {
           <div className="text-2xl font-semibold font-display text-primary">Anil <span className="italic text-accent">BK</span></div>
           <div className="hidden md:flex gap-8">
             <button onClick={() => scrollToSection("about")} className="text-sm font-medium hover:text-accent transition-colors">About</button>
+            <button onClick={() => scrollToSection("experience")} className="text-sm font-medium hover:text-accent transition-colors">Experience</button>
             <button onClick={() => scrollToSection("skills")} className="text-sm font-medium hover:text-accent transition-colors">Skills</button>
             <button onClick={() => scrollToSection("projects")} className="text-sm font-medium hover:text-accent transition-colors">Projects</button>
             <button onClick={() => scrollToSection("contact")} className="text-sm font-medium hover:text-accent transition-colors">Contact</button>
@@ -95,6 +96,11 @@ export default function Home() {
               </h1>
               <p className="text-xl md:text-2xl font-display text-primary/80 mt-5">
                 Fourth Year Computer Engineering Student
+              </p>
+              <p className="text-base text-muted-foreground mt-2">
+                at <a href="http://pcampus.edu.np" target="_blank" rel="noopener" className="underline decoration-gold-soft underline-offset-4 hover:text-accent transition-colors">Pulchowk Campus, IOE</a>
+                <span className="mx-2 text-gold-soft">·</span>
+                Project Manager at <a href="https://www.locus.com.np" target="_blank" rel="noopener" className="underline decoration-gold-soft underline-offset-4 hover:text-accent transition-colors">LOCUS 2027</a>
               </p>
             </div>
 
@@ -197,7 +203,7 @@ export default function Home() {
                 <div>
                   <h3 className="text-xl font-semibold font-display text-primary mb-3">Background</h3>
                   <p className="text-foreground/80 leading-relaxed">
-                  I’m a Fourth Year Computer Engineering student at Pulchowk Campus, IOE, passionate about developing efficient and user-centric software solutions. My interests include modern web development, machine learning, and cloud computing, with a focus on building scalable, reliable, and visually refined applications.                  
+                  I’m a Fourth Year Computer Engineering student at <a href="http://pcampus.edu.np" target="_blank" rel="noopener" className="underline decoration-gold-soft underline-offset-4 hover:text-accent transition-colors">Pulchowk Campus, IOE</a>, and Project Manager at <a href="https://www.locus.com.np" target="_blank" rel="noopener" className="underline decoration-gold-soft underline-offset-4 hover:text-accent transition-colors">LOCUS 2027</a>. I'm passionate about developing efficient and user-centric software solutions. My interests include modern web development, machine learning, and cloud computing, with a focus on building scalable, reliable, and visually refined applications.                  
                   </p>
                 </div>
 
@@ -215,11 +221,11 @@ export default function Home() {
                   <div className="space-y-4">
                     <div className="border-l-4 border-accent pl-4">
                       <p className="font-semibold text-foreground">Bachelor's in Computer Engineering</p>
-                      <p className="text-accent text-sm">Pulchowk Campus, Lalitpur • 2023 - Present</p>
+                      <p className="text-accent text-sm"><a href="http://pcampus.edu.np" target="_blank" rel="noopener" className="hover:underline underline-offset-4 decoration-gold-soft">Pulchowk Campus, Lalitpur</a> • 2023 - Present</p>
                     </div>
                     <div className="border-l-4 border-primary pl-4">
                       <p className="font-semibold text-foreground">+2 (Computer Science)</p>
-                      <p className="text-muted-foreground text-sm">Siddhartha Secondary School, Butwal • 2020 - 2022</p>
+                      <p className="text-muted-foreground text-sm"><a href="https://www.sebs.edu.np/" target="_blank" rel="noopener" className="hover:underline underline-offset-4 decoration-gold-soft">Siddhartha Secondary School, Butwal</a> • 2020 - 2022</p>
                     </div>
                     <div className="border-l-4 border-primary/50 pl-4">
                       <p className="font-semibold text-foreground">Schooling</p>
@@ -247,6 +253,38 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Experience / Leadership Section */}
+      <section id="experience" className="py-20">
+        <div className="container">
+          <h2 className="text-4xl font-bold font-display text-primary mb-12">Leadership &amp; Experience</h2>
+
+          <Card className="border border-border bg-card p-8 hover:shadow-lg transition-shadow">
+            <div className="flex flex-col md:flex-row md:items-start gap-6">
+              <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+                <Users className="w-7 h-7" />
+              </span>
+              <div className="flex-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-2xl font-semibold font-display text-primary">Project Manager</h3>
+                  <span className="text-sm font-medium text-muted-foreground">LOCUS 2027</span>
+                </div>
+                <a href="https://www.locus.com.np" target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-accent font-semibold mt-1 hover:underline underline-offset-4">
+                  LOCUS · Pulchowk Campus, IOE <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <p className="text-foreground/80 leading-relaxed mt-4 max-w-3xl">
+                  LOCUS is the annual technology festival run by students of Pulchowk Campus, IOE. As Project Manager for LOCUS 2027, I help plan and coordinate the festival's projects and teams, keeping work on schedule from planning through to the event.
+                </p>
+                <div className="flex flex-wrap gap-2 mt-5">
+                  {["Project Management", "Team Coordination", "Event Planning", "Leadership"].map((t) => (
+                    <span key={t} className="px-3 py-1 bg-secondary text-primary rounded-full text-xs font-medium">{t}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </section>
+
       {/* Education Section */}
       <section className="py-20">
         <div className="container">
@@ -257,7 +295,7 @@ export default function Home() {
               <BookOpen className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
               <div className="flex-1">
                 <h3 className="text-2xl font-semibold font-display text-primary">B.E in Computer Engineering</h3>
-                <p className="text-accent font-semibold mt-1">Pulchowk Campus, Lalitpur, IOE</p>
+                <a href="http://pcampus.edu.np" target="_blank" rel="noopener" className="inline-block text-accent font-semibold mt-1 hover:underline underline-offset-4">Pulchowk Campus, Lalitpur, IOE</a>
                 <p className="text-muted-foreground mt-2">2023 - Currently Pursuing</p>
                 
                 <div className="mt-6">
