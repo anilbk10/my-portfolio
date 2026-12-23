@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Github, Linkedin, Mail, ExternalLink, Award, BookOpen, Code2, Briefcase, X, ArrowRight, MapPin, Users, Facebook, Instagram, Menu, FileText } from "lucide-react";
 import { motion } from "framer-motion";
+import { Certificates } from "@/components/Certificates";
 import { useState } from "react";
 
 /**
@@ -11,38 +12,8 @@ import { useState } from "react";
  * - Hero portrait in an arched frame with floating badges
  */
 
-const openDialog = (el: HTMLDialogElement | null) => {
-  if (el && !el.open) el.showModal();
-};
-
-function VerifyLink({ href, code, children }: { href: string; code?: string; children: string }) {
-  return (
-    <div className="mt-4">
-      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent font-semibold hover:underline underline-offset-4">
-        {children} <ExternalLink className="w-4 h-4" />
-      </a>
-      {code && <p className="text-sm text-muted-foreground mt-1 break-all">Validation number: {code}</p>}
-    </div>
-  );
-}
-
 export default function Home() {
-  const [selectedCertificate, setSelectedCertificate] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  // Certificate cards open a modal: make them keyboard- and screen-reader-operable too.
-  const openCertificate = (id: string, label: string) => ({
-    role: "button" as const,
-    tabIndex: 0,
-    "aria-label": `View ${label} certificate`,
-    onClick: () => setSelectedCertificate(id),
-    onKeyDown: (e: React.KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setSelectedCertificate(id);
-      }
-    },
-  });
-
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: "smooth" });
@@ -581,93 +552,7 @@ export default function Home() {
         <div className="container">
           <h2 className="text-4xl font-bold font-display text-primary mb-12">Certifications & Achievements</h2>
           
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* AWS Certified Solutions Architect */}
-            <Card 
-              {...openCertificate('aws', 'AWS Certified Solutions Architect')}
-              className="border-2 border-accent p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
-            >
-              <div className="flex flex-col h-full gap-4">
-                <img loading="lazy" decoding="async" width={640} height={360} src="/images/thumbs/aws.jpg" alt="AWS Certified Solutions Architect Certificate" className="w-full h-40 object-cover rounded-lg" />
-                <div className="flex-1">
-                  <div className="flex items-start gap-3 mb-2">
-                    <Award className="w-6 h-6 text-accent flex-shrink-0 mt-0.5" />
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold font-display text-primary">AWS Certified Solutions Architect – Associate</h3>
-                      <p className="text-accent font-semibold text-sm mt-0.5">Amazon Web Services (AWS)</p>
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground text-xs mb-3">Issued: July 19, 2025</p>
-                  <p className="text-foreground text-sm leading-relaxed">This industry-standard certification validates technical expertise in designing and deploying scalable, highly available, and fault-tolerant systems on the AWS platform. It demonstrates a deep understanding of cloud security, networking, and storage best practices.</p>
-                </div>
-              </div>
-            </Card>
-                       {/* Delta Full Stack Web Development */}
-            <Card 
-              {...openCertificate('delta', 'Delta Full Stack Web Development')}
-              className="border-2 border-primary/20 p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
-            >
-              <div className="flex flex-col h-full gap-4">
-                <img loading="lazy" decoding="async" width={640} height={360} src="/images/thumbs/delta.jpg" alt="Delta Full Stack Web Development Certificate" className="w-full h-40 object-cover rounded-lg" />
-                <div className="flex-1">
-                  <div className="flex items-start gap-3 mb-2">
-                    <Briefcase className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold font-display text-primary">Delta (Full Stack Web Development)</h3>
-                      <p className="text-primary font-semibold text-sm mt-0.5">Apna College</p>
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground text-xs mb-3">Comprehensive Program</p>
-                  <p className="text-foreground text-sm leading-relaxed">A comprehensive Full Stack Web Development program covering both front-end and back-end technologies. The curriculum focused on building end-to-end web applications using the MERN stack (MongoDB, Express.js, React, and Node.js) and modern web standards like HTML5 and CSS3.</p>
-                </div>
-              </div>
-            </Card>
-         
-
-            {/* Samsung Coding & Programming */}
-            <Card 
-              {...openCertificate('samsung', 'Samsung Innovation Campus')}
-              className="border-2 border-accent p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
-            >
-              <div className="flex flex-col h-full gap-4">
-                <img loading="lazy" decoding="async" width={640} height={360} src="/images/thumbs/sic.jpg" alt="Samsung Innovation Campus Certificate" className="w-full h-40 object-cover rounded-lg" />
-                <div className="flex-1">
-                  <div className="flex items-start gap-3 mb-2">
-                    <Code2 className="w-6 h-6 text-accent flex-shrink-0 mt-0.5" />
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold font-display text-primary">Coding & Programming</h3>
-                      <p className="text-accent font-semibold text-sm mt-0.5">Samsung Innovation Campus</p>
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground text-xs mb-3">Issued: June 26, 2025</p>
-                  <p className="text-foreground text-sm leading-relaxed">Completed an intensive six-month technical program focused on core coding and programming disciplines. This collaboration between Samsung and the Institute of Engineering (Pulchowk Campus) emphasizes practical problem-solving and software development skills.</p>
-                </div>
-              </div>
-            </Card>
-
-   
-
-               {/* Supervised Machine Learning */}
-            <Card 
-              {...openCertificate('ml', 'Supervised Machine Learning')}
-              className="border-2 border-primary/20 p-6 bg-card hover:shadow-lg transition-shadow overflow-hidden cursor-pointer hover:scale-105 transition-transform"
-            >
-              <div className="flex flex-col h-full gap-4">
-                <img loading="lazy" decoding="async" width={640} height={360} src="/images/thumbs/supervised.jpg" alt="Supervised Machine Learning Certificate" className="w-full h-40 object-cover rounded-lg" />
-                <div className="flex-1">
-                  <div className="flex items-start gap-3 mb-2">
-                    <Award className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold font-display text-primary">Supervised Machine Learning: Regression and Classification</h3>
-                      <p className="text-primary font-semibold text-sm mt-0.5">DeepLearning.AI & Stanford University (via Coursera)</p>
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground text-xs mb-3">Issued: May 22, 2025</p>
-                  <p className="text-foreground text-sm leading-relaxed">Authorized by Stanford University and led by Andrew Ng, this course covers the foundational concepts of Machine Learning. Gained hands-on experience building machine learning models using Python, specifically focusing on supervised learning techniques like linear regression and logistic classification.</p>
-                </div>
-              </div>
-            </Card>
-          </div>
+          <Certificates />
         </div>
       </section>
 
@@ -781,77 +666,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-
-      {/* Certificate Modal */}
-      {selectedCertificate && (
-        // Native dialog: Esc, focus trapping and returning focus to the card come from the browser
-        <dialog
-          ref={openDialog}
-          aria-label="Certificate"
-          className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-black/80 text-foreground z-50 flex items-center justify-center p-4"
-          onClose={() => setSelectedCertificate(null)}
-          onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-        >
-          <div className="bg-card rounded-lg max-w-4xl w-full max-h-[90vh] overflow-auto relative">
-            <button
-              onClick={(e) => e.currentTarget.closest("dialog")?.close()}
-              aria-label="Close"
-              className="absolute top-4 right-4 p-2 hover:bg-secondary rounded-lg z-10 bg-card"
-            >
-              <X className="w-6 h-6 text-primary" />
-            </button>
-            
-            {selectedCertificate === 'aws' && (
-              <div className="p-6">
-                <img loading="lazy" decoding="async" src="/images/aws.jpeg" alt="AWS Certificate" className="w-full h-auto rounded-lg mb-6" />
-                <h2 className="text-3xl font-bold font-display text-primary mb-3">AWS Certified Solutions Architect – Associate</h2>
-                <p className="text-lg text-accent font-semibold mb-4">Amazon Web Services (AWS)</p>
-                <p className="text-muted-foreground mb-4">Issued: July 19, 2025</p>
-                <p className="text-foreground text-lg leading-relaxed">
-                  This industry-standard certification validates technical expertise in designing and deploying scalable, highly available, and fault-tolerant systems on the AWS platform. It demonstrates a deep understanding of cloud security, networking, and storage best practices.
-                </p>
-                <VerifyLink href="https://aws.amazon.com/verification" code="ce605591920b4bd5a770123a72bb092d">Verify with AWS</VerifyLink>
-              </div>
-            )}
-
-            {selectedCertificate === 'ml' && (
-              <div className="p-6">
-                <img loading="lazy" decoding="async" src="/images/supervised.jpg" alt="Machine Learning Certificate" className="w-full h-auto rounded-lg mb-6" />
-                <h2 className="text-3xl font-bold font-display text-primary mb-3">Supervised Machine Learning: Regression and Classification</h2>
-                <p className="text-lg text-accent font-semibold mb-4">DeepLearning.AI & Stanford University (via Coursera)</p>
-                <p className="text-muted-foreground mb-4">Issued: May 22, 2025</p>
-                <p className="text-foreground text-lg leading-relaxed">
-                  Authorized by Stanford University and led by Andrew Ng, this course covers the foundational concepts of Machine Learning. Gained hands-on experience building machine learning models using Python, specifically focusing on supervised learning techniques like linear regression and logistic classification.
-                </p>
-                <VerifyLink href="https://coursera.org/verify/LFEXKJGQ1VGU">Verify on Coursera</VerifyLink>
-              </div>
-            )}
-
-            {selectedCertificate === 'samsung' && (
-              <div className="p-6">
-                <img loading="lazy" decoding="async" src="/images/sic.jpeg" alt="Samsung Certificate" className="w-full h-auto rounded-lg mb-6" />
-                <h2 className="text-3xl font-bold font-display text-primary mb-3">Coding & Programming</h2>
-                <p className="text-lg text-accent font-semibold mb-4">Samsung Innovation Campus</p>
-                <p className="text-muted-foreground mb-4">Issued: June 26, 2025</p>
-                <p className="text-foreground text-lg leading-relaxed">
-                  Completed an intensive six-month technical program focused on core coding and programming disciplines. This collaboration between Samsung and the Institute of Engineering (Pulchowk Campus) emphasizes practical problem-solving and software development skills.
-                </p>
-              </div>
-            )}
-
-            {selectedCertificate === 'delta' && (
-              <div className="p-6">
-                <img loading="lazy" decoding="async" src="/images/delta.jpg" alt="Delta Certificate" className="w-full h-auto rounded-lg mb-6" />
-                <h2 className="text-3xl font-bold font-display text-primary mb-3">Delta (Full Stack Web Development)</h2>
-                <p className="text-lg text-accent font-semibold mb-4">Apna College</p>
-                <p className="text-foreground text-lg leading-relaxed">
-                  A comprehensive Full Stack Web Development program covering both front-end and back-end technologies. The curriculum focused on building end-to-end web applications using the MERN stack (MongoDB, Express.js, React, and Node.js) and modern web standards like HTML5 and CSS3.
-                </p>
-              </div>
-            )}
-          </div>
-        </dialog>
-      )}
     </div>
   );
 }
