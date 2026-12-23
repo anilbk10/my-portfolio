@@ -18,9 +18,9 @@ async function startServer() {
 
   app.use(express.static(staticPath));
 
-  // Handle client-side routing - serve index.html for all routes
-  app.get("*", (_req, res) => {
-    res.sendFile(path.join(staticPath, "index.html"));
+  // The home page is the only real page, so any other address is a 404
+  app.use((_req, res) => {
+    res.status(404).sendFile(path.join(staticPath, "404.html"));
   });
 
   const port = parseInt(process.env.PORT || "3000", 10);
