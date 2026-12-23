@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Github, Linkedin, Mail, ExternalLink, Award, BookOpen, Code2, Briefcase, X, ArrowRight, MapPin, Users, Facebook, Instagram } from "lucide-react";
+import { Github, Linkedin, Mail, ExternalLink, Award, BookOpen, Code2, Briefcase, X, ArrowRight, MapPin, Users, Facebook, Instagram, Menu, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -11,8 +11,24 @@ import { useState } from "react";
  * - Hero portrait in an arched frame with floating badges
  */
 
+const openDialog = (el: HTMLDialogElement | null) => {
+  if (el && !el.open) el.showModal();
+};
+
+function VerifyLink({ href, code, children }: { href: string; code?: string; children: string }) {
+  return (
+    <div className="mt-4">
+      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent font-semibold hover:underline underline-offset-4">
+        {children} <ExternalLink className="w-4 h-4" />
+      </a>
+      {code && <p className="text-sm text-muted-foreground mt-1 break-all">Validation number: {code}</p>}
+    </div>
+  );
+}
+
 export default function Home() {
   const [selectedCertificate, setSelectedCertificate] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   // Certificate cards open a modal: make them keyboard- and screen-reader-operable too.
   const openCertificate = (id: string, label: string) => ({
     role: "button" as const,
@@ -30,6 +46,7 @@ export default function Home() {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: "smooth" });
+    setMenuOpen(false);
   };
 
   const projects = [
@@ -38,8 +55,10 @@ export default function Home() {
       description: "A full stack project using the MVC framework. Web application designed to streamline the process of listing and reviewing hotels. Users can explore various hotel listings, leave reviews, and interact with other users.",
       tech: ["Node.js", "Express.js", "MongoDB", "Passport.js"],
       link: "https://hotelhub-86n8.onrender.com/listings",
-      github: "https://github.com/anilbk10",
+      github: "https://github.com/anilbk10/HotelHub-",
       icon: Briefcase,
+      image: "/images/projects/hotelhub.webp",
+      imageAlt: "Hotel listings with photos and prices per night",
     },
     {
       title: "Nepal Forms Assistant",
@@ -48,20 +67,24 @@ export default function Home() {
       link: "https://github.com/anilbk10/ease_form",
       github: "https://github.com/anilbk10/ease_form",
       icon: Code2,
+      image: "/images/projects/nepal-forms.webp",
+      imageAlt: "Nepal Forms Assistant banner with a helper robot and a form",
+      imagePosition: "object-center",
     },
         {
       title: "AWS Solutions Architect Practice Exam",
       description: "A React-based quiz application designed to help users practice for the AWS Certified Solutions Architect – Associate exam. Features AWS Solutions Architect–style practice questions with a clean, earthy theme for a comfortable learning experience. Perfect for self-study and exam revision.",
       tech: ["React", "Vite", "JavaScript"],
-      link: "https://github.com/anilbk10/Solutions-Architect-Practice-Exam",
+      link: "https://anilbk10.github.io/Solutions-Architect-Practice-Exam/",
       github: "https://github.com/anilbk10/Solutions-Architect-Practice-Exam",
       icon: Award,
+      image: "/images/projects/aws-practice-exam.webp",
+      imageAlt: "Practice exam showing a question with multiple-choice answers",
     },
     {
       title: "IMS System",
       description: "Inventory Management System built with modern technologies. A comprehensive solution for managing inventory operations efficiently with a user-friendly interface.",
       tech: ["MERN Stack", "React", "Node.js", "MongoDB"],
-      link: "https://github.com/anilbk10",
       github: "https://github.com/anilbk10",
       icon: Briefcase,
     },
@@ -86,6 +109,28 @@ export default function Home() {
             <button onClick={() => scrollToSection("skills")} className="text-sm font-medium hover:text-accent transition-colors">Skills</button>
             <button onClick={() => scrollToSection("projects")} className="text-sm font-medium hover:text-accent transition-colors">Projects</button>
             <button onClick={() => scrollToSection("contact")} className="text-sm font-medium hover:text-accent transition-colors">Contact</button>
+          </div>
+          <button
+            onClick={() => setMenuOpen(open => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="md:hidden -my-1.5 -mr-2.5 p-2.5 text-primary hover:text-accent transition-colors"
+          >
+            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+        <div id="mobile-menu" hidden={!menuOpen} className="md:hidden absolute inset-x-0 top-full bg-background border-y border-border shadow-lg">
+          <div className="container flex flex-col py-2">
+            {["About", "Experience", "Skills", "Projects", "Contact"].map(name => (
+              <button
+                key={name}
+                onClick={() => scrollToSection(name.toLowerCase())}
+                className="py-3 text-left font-medium hover:text-accent transition-colors"
+              >
+                {name}
+              </button>
+            ))}
           </div>
         </div>
       </nav>
@@ -131,6 +176,11 @@ export default function Home() {
                 className="h-12 px-7 rounded-full border-primary/30 bg-transparent text-primary hover:bg-primary/5"
               >
                 Get In Touch
+              </Button>
+              <Button asChild variant="ghost" className="h-12 px-4 rounded-full text-primary hover:bg-primary/5 hover:text-primary">
+                <a href="/anil-bk-resume.pdf" target="_blank" rel="noopener">
+                  <FileText className="w-4 h-4" /> Résumé
+                </a>
               </Button>
             </div>
 
@@ -457,9 +507,21 @@ export default function Home() {
             {projects.map((project, index) => {
               const IconComponent = project.icon;
               return (
-                <Card key={index} className="border-2 border-primary/20 overflow-hidden hover:shadow-xl transition-shadow group flex flex-col">
+                <Card key={index} className="border-2 border-primary/20 overflow-hidden hover:shadow-xl transition-shadow group flex flex-col pt-0">
                   <div className="h-48 bg-gradient-to-br from-accent/20 to-primary/20 flex items-center justify-center overflow-hidden">
-                    <IconComponent className="w-16 h-16 text-accent/50 group-hover:scale-110 transition-transform" />
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        width={800}
+                        height={500}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-full h-full object-cover ${project.imagePosition ?? "object-top"} group-hover:scale-105 transition-transform`}
+                      />
+                    ) : (
+                      <IconComponent className="w-16 h-16 text-accent/50 group-hover:scale-110 transition-transform" />
+                    )}
                   </div>
                   <div className="p-6 flex flex-col flex-1">
                     <h3 className="text-xl font-semibold font-display text-primary mb-2">
@@ -479,14 +541,16 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <Button asChild variant="outline" className="flex-1 border-accent text-accent hover:bg-accent/5">
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title}`}>
-                          View <ExternalLink className="w-4 h-4 ml-2" />
-                        </a>
-                      </Button>
+                      {project.link && (
+                        <Button asChild variant="outline" className="flex-1 border-accent text-accent hover:bg-accent/5">
+                          <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title}`}>
+                            View <ExternalLink className="w-4 h-4 ml-2" />
+                          </a>
+                        </Button>
+                      )}
                       <Button asChild variant="outline" className="flex-1 border-primary text-primary hover:bg-primary/5">
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}>
-                          GitHub <Github className="w-4 h-4 ml-2" />
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={project.link ? `${project.title} on GitHub` : "My GitHub profile"}>
+                          {project.link ? "GitHub" : "My GitHub"} <Github className="w-4 h-4 ml-2" />
                         </a>
                       </Button>
                     </div>
@@ -720,16 +784,18 @@ export default function Home() {
 
       {/* Certificate Modal */}
       {selectedCertificate && (
-        <div 
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
-          onClick={() => setSelectedCertificate(null)}
+        // Native dialog: Esc, focus trapping and returning focus to the card come from the browser
+        <dialog
+          ref={openDialog}
+          aria-label="Certificate"
+          className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-black/80 text-foreground z-50 flex items-center justify-center p-4"
+          onClose={() => setSelectedCertificate(null)}
+          onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
         >
-          <div 
-            className="bg-card rounded-lg max-w-4xl w-full max-h-[90vh] overflow-auto relative"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="bg-card rounded-lg max-w-4xl w-full max-h-[90vh] overflow-auto relative">
             <button
-              onClick={() => setSelectedCertificate(null)}
+              onClick={(e) => e.currentTarget.closest("dialog")?.close()}
+              aria-label="Close"
               className="absolute top-4 right-4 p-2 hover:bg-secondary rounded-lg z-10 bg-card"
             >
               <X className="w-6 h-6 text-primary" />
@@ -744,6 +810,7 @@ export default function Home() {
                 <p className="text-foreground text-lg leading-relaxed">
                   This industry-standard certification validates technical expertise in designing and deploying scalable, highly available, and fault-tolerant systems on the AWS platform. It demonstrates a deep understanding of cloud security, networking, and storage best practices.
                 </p>
+                <VerifyLink href="https://aws.amazon.com/verification" code="ce605591920b4bd5a770123a72bb092d">Verify with AWS</VerifyLink>
               </div>
             )}
 
@@ -756,6 +823,7 @@ export default function Home() {
                 <p className="text-foreground text-lg leading-relaxed">
                   Authorized by Stanford University and led by Andrew Ng, this course covers the foundational concepts of Machine Learning. Gained hands-on experience building machine learning models using Python, specifically focusing on supervised learning techniques like linear regression and logistic classification.
                 </p>
+                <VerifyLink href="https://coursera.org/verify/LFEXKJGQ1VGU">Verify on Coursera</VerifyLink>
               </div>
             )}
 
@@ -782,7 +850,7 @@ export default function Home() {
               </div>
             )}
           </div>
-        </div>
+        </dialog>
       )}
     </div>
   );
