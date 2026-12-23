@@ -293,7 +293,7 @@ export default function Home() {
       {/* Experience / Leadership Section */}
       <section id="experience" className="py-20">
         <div className="container">
-          <h2 className="text-4xl font-bold font-display text-primary mb-12">Leadership &amp; Experience</h2>
+          <h2 className="text-4xl font-bold font-display text-primary mb-12">Leadership and Experience</h2>
 
           <Card className="border border-border bg-card p-8 hover:shadow-lg transition-shadow">
             <div className="flex flex-col md:flex-row md:items-start gap-6">
@@ -365,7 +365,7 @@ export default function Home() {
       {/* Skills Section */}
       <section id="skills" className="py-20 bg-secondary/30">
         <div className="container">
-          <h2 className="text-4xl font-bold font-display text-primary mb-12">Skills & Technologies</h2>
+          <h2 className="text-4xl font-bold font-display text-primary mb-12">Skills and Technologies</h2>
           
           <div className="grid md:grid-cols-2 gap-12">
             <div>
@@ -430,7 +430,7 @@ export default function Home() {
             </div>
 
             <div>
-              <h3 className="text-2xl font-semibold font-display text-primary mb-6">Attributes & Soft Skills</h3>
+              <h3 className="text-2xl font-semibold font-display text-primary mb-6">Attributes and Soft Skills</h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-4 p-4 bg-card rounded-lg border border-border hover:shadow-md transition-shadow">
                   <span className="text-accent text-2xl">→</span>
@@ -550,7 +550,7 @@ export default function Home() {
       {/* Certifications Section */}
       <section className="py-20 bg-secondary/30">
         <div className="container">
-          <h2 className="text-4xl font-bold font-display text-primary mb-12">Certifications & Achievements</h2>
+          <h2 className="text-4xl font-bold font-display text-primary mb-12">Certifications and Achievements</h2>
           
           <Certificates />
         </div>

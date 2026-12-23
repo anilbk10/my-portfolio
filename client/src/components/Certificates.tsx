@@ -33,7 +33,7 @@ const certificates: Certificate[] = [
   },
   {
     id: "samsung",
-    title: "Coding & Programming",
+    title: "Coding and Programming",
     issuer: "Samsung Innovation Campus",
     date: "December 2024 – June 2025",
     body: "Completed an intensive six-month technical program focused on core coding and programming disciplines. This collaboration between Samsung and the Institute of Engineering (Pulchowk Campus) emphasizes practical problem-solving and software development skills.",
