@@ -1,5 +1,4 @@
-// Write the server-rendered home page and 404 page into dist/public, then remove the temporary SSR bundle.
-// GitHub Pages shows 404.html for any address that does not exist.
+// Prerender the home and 404 pages into dist/public, then remove the temporary SSR bundle
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";

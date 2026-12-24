@@ -22,12 +22,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-/**
- * Design: Premium cream
- * - Warm ivory surfaces, espresso ink (#2f2622), antique-gold accent
- * - Playfair Display headings over Inter body text
- * - Arches and a fine gold lattice, after the carved windows of Lalitpur
- */
+// Premium cream design: ivory, espresso and antique gold; Playfair Display over Inter
 
 const nav = ["About", "Experience", "Skills", "Projects", "Contact"];
 
@@ -272,18 +267,18 @@ function Badge(props: {
   const Icon = props.icon;
   return (
     <div
-      className={`absolute flex items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 py-2.5 text-left shadow-lg ${props.className}`}
+      className={`hero-badge absolute flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 shadow-lg ${props.className}`}
     >
       <span
-        className={`grid size-8 place-items-center rounded-full ${props.dark ? "bg-primary text-primary-foreground" : "bg-accent/15 text-accent"}`}
+        className={`grid size-7 place-items-center rounded-full ${props.dark ? "bg-primary text-primary-foreground" : "bg-accent/15 text-accent"}`}
       >
-        <Icon className="size-4" />
+        <Icon className="size-3.5" />
       </span>
       <div>
-        <p className="text-sm leading-tight font-semibold text-primary">
+        <p className="text-xs leading-tight font-semibold text-primary">
           {props.title}
         </p>
-        <p className="text-xs text-muted-foreground">{props.text}</p>
+        <p className="text-[11px] text-muted-foreground">{props.text}</p>
       </div>
     </div>
   );
@@ -291,58 +286,40 @@ function Badge(props: {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-grain pt-24 pb-20 lg:pt-28">
+    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-grain">
       <div className="pointer-events-none absolute -top-32 -left-32 size-[32rem] rounded-full bg-gold-soft/25 blur-3xl" />
       <div className="pointer-events-none absolute right-0 -bottom-40 size-[36rem] rounded-full bg-secondary blur-3xl" />
 
-      <div className="hero container relative">
-        <h1 className="hero-name font-display font-semibold text-primary">
-          <span className="hero-first">
-            <span className="hero-hello">Hello, I'm</span>
-            Anil
-          </span>{" "}
-          <span className="hero-last text-accent italic">BK</span>
-        </h1>
-
-        <div className="hero-portrait">
-          <div
-            aria-hidden="true"
-            className="arch lattice absolute -inset-x-7 -top-7 bottom-10 border border-gold-soft/70"
-          />
-          <div className="arch relative aspect-[3/4] overflow-hidden bg-secondary shadow-2xl shadow-primary/30 ring-8 ring-card">
-            <img
-              src="/images/anil-bk-640.webp"
-              srcSet="/images/anil-bk-640.webp 640w, /images/anil-bk-999.webp 999w"
-              sizes="(min-width: 1024px) 380px, 320px"
-              alt="Anil BK, Computer Engineering student at Pulchowk Campus, IOE"
-              width={999}
-              height={1250}
-              fetchPriority="high"
-              className="size-full object-cover object-[50%_20%]"
-            />
-          </div>
-          <Badge
-            icon={Award}
-            title="AWS Certified"
-            text="Solutions Architect"
-            className="hero-badge bottom-24 -left-6 lg:-left-16"
-          />
-          <Badge
-            icon={Code2}
-            title="Full Stack"
-            text="MERN · Cloud · ML"
-            dark
-            className="hero-badge -right-6 bottom-6 lg:-right-14"
-          />
-        </div>
-
-        <div className="hero-left">
-          <p className="text-lg leading-relaxed text-foreground/80 lg:max-xl:text-base">
+      <div className="container relative grid items-center gap-14 pt-28 pb-20 md:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+        <div>
+          <h1 className="font-display text-6xl leading-[0.95] font-semibold text-primary md:text-7xl lg:text-8xl">
+            <span className="mb-3 block font-sans text-lg leading-normal font-normal text-muted-foreground">
+              Hello, I'm
+            </span>
+            Anil <span className="text-accent italic">BK</span>
+          </h1>
+          <p className="mt-5 font-display text-xl text-primary/80 md:text-2xl">
+            Fourth Year Computer Engineering Student
+          </p>
+          <p className="mt-2 text-muted-foreground">
+            at{" "}
+            <a href="https://pcampus.edu.np" {...ext} className={textLink}>
+              Pulchowk Campus, IOE
+            </a>
+            <span aria-hidden="true" className="mx-2">
+              ·
+            </span>
+            Project Manager at{" "}
+            <a href="https://www.locus.com.np" {...ext} className={textLink}>
+              LOCUS 2027
+            </a>
+          </p>
+          <p className="mt-7 max-w-lg text-lg leading-relaxed text-foreground/75">
             I focus on designing and developing efficient, scalable, and
             user-centric software solutions using modern technologies, with an
             emphasis on functionality, performance, and clean user experience.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3 max-lg:justify-center">
+          <div className="mt-8 flex flex-wrap gap-4">
             <Button
               asChild
               className="h-12 rounded-full bg-primary px-7 font-semibold text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90"
@@ -354,34 +331,59 @@ function Hero() {
             <Button
               asChild
               variant="outline"
-              className="h-12 rounded-full border-primary/30 bg-transparent px-6 text-primary hover:bg-primary/5 hover:text-primary"
+              className="h-12 rounded-full border-primary/30 bg-transparent px-7 text-primary hover:bg-primary/5 hover:text-primary"
+            >
+              <a href="#contact">Get In Touch</a>
+            </Button>
+            <Button
+              asChild
+              variant="ghost"
+              className="h-12 rounded-full px-4 text-primary hover:bg-primary/5 hover:text-primary"
             >
               <a href="/anil-bk-resume.pdf" target="_blank" rel="noopener">
                 <FileText className="size-4" /> Résumé
               </a>
             </Button>
           </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <SocialIcons />
+            <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              <MapPin className="size-4" /> Lalitpur, Nepal
+            </span>
+          </div>
         </div>
 
-        <div className="hero-right">
-          <p className="font-display text-2xl leading-snug text-primary">
-            Fourth Year Computer Engineering Student
-          </p>
-          <p className="mt-3 text-muted-foreground">
-            at{" "}
-            <a href="https://pcampus.edu.np" {...ext} className={textLink}>
-              Pulchowk Campus, IOE
-            </a>
-            <br />
-            Project Manager at{" "}
-            <a href="https://www.locus.com.np" {...ext} className={textLink}>
-              LOCUS 2027
-            </a>
-          </p>
-          <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-            <MapPin className="size-4" /> Lalitpur, Nepal
-          </p>
-          <SocialIcons className="mt-4 max-lg:justify-center lg:max-xl:gap-1 lg:max-xl:[&_a]:size-10" />
+        <div className="relative mx-auto w-full max-w-[22rem] md:max-w-[26rem]">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 translate-x-5 translate-y-5 rounded-3xl border-2 border-gold-soft"
+          />
+          <div className="relative aspect-square overflow-hidden rounded-3xl bg-secondary shadow-2xl ring-8 shadow-primary/25 ring-card">
+            <img
+              src="/images/anil-bk-640.webp"
+              srcSet="/images/anil-bk-640.webp 640w, /images/anil-bk-999.webp 999w"
+              sizes="(min-width: 768px) 416px, 352px"
+              alt="Anil BK, Computer Engineering student at Pulchowk Campus, IOE"
+              width={999}
+              height={1250}
+              fetchPriority="high"
+              className="size-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/25 via-transparent to-transparent" />
+          </div>
+          <Badge
+            icon={Award}
+            title="AWS Certified"
+            text="Solutions Architect"
+            className="bottom-16 -left-3 md:-left-6 lg:-left-12"
+          />
+          <Badge
+            icon={Code2}
+            title="Full Stack"
+            text="MERN · Cloud · ML"
+            dark
+            className="top-16 -right-3 md:-right-6 lg:-right-8"
+          />
         </div>
       </div>
     </section>
