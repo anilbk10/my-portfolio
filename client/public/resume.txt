@@ -1,57 +1,51 @@
 ANIL BK
-Third Year Computer Engineering Student
-Pulchowk, Lalitpur | 9867525552 | abk33916@gmail.com
-LinkedIn: www.linkedin.com/in/anilbk1 | GitHub: https://github.com/anilbk10
-
-APPROACH
-I focus on creating simple, efficient, and user-friendly solutions. I use modern tools like the MERN stack to build applications that are both functional and visually appealing.
+Computer Engineering student and full-stack developer
+Lalitpur, Nepal | 9867525552 | abk33916@gmail.com
+https://www.anil-bk.com.np | https://github.com/anilbk10 | https://www.linkedin.com/in/anilbk1
+PDF: https://www.anil-bk.com.np/anil-bk-resume.pdf
 
 EDUCATION
-Pulchowk Campus, Lalitpur — Bachelors in Computer Engineering (2023 - Present)
-Currently pursuing a Bachelor's Degree in Computer Engineering
+B.E. in Computer Engineering (fourth year), Pulchowk Campus, Institute of Engineering, Lalitpur, 2023 - present
++2, Computer Science, Siddhartha Secondary School, Butwal, 2020 - 2022
 
-Siddhartha Secondary School, Butwal — +2 (2020 - 2022)
-Completed +2 level with Computer Science as the elected subject along with Physics, Chemistry and Maths
-
-Sarada Secondary School, Arghakhanchi — Schooling (2007 - 2020)
-Completed schooling from Nursery till Grade ten.
+LEADERSHIP
+Project Manager, LOCUS 2027
+Plan and coordinate projects and teams for the annual technology festival of Pulchowk Campus, IOE.
 
 PROJECTS
+SVM from scratch (Python, NumPy, scikit-learn, Django)
+Linear and RBF-kernel support vector machines in NumPy; both match scikit-learn on the UCI Heart Disease test split (RBF: 82.0% accuracy, 0.97 recall).
+https://github.com/anilbk10/-Heart-Disease-Prediction
 
-Hotel Booking Web App
-A full stack project using the MVC framework. Web application designed to streamline the process of listing and reviewing hotels. Users can explore various hotel listings, leave reviews, and interact with other users.
-Tech: Node.js, Express.js, MongoDB, Passport.js
-Link: https://hotelhub-86n8.onrender.com/listings
+HotelHub (Node.js, Express.js, MongoDB, EJS, Passport.js)
+Full-stack MVC app for listing and reviewing hotels, with authentication, validation and photo uploads.
+https://hotelhub-86n8.onrender.com/listings
 
-Nepal Forms Assistant
-Developed a Chrome extension that automates the filling of Nepali government forms by utilizing stored user data. The project leverages JavaScript, HTML/CSS, and Bootstrap for the frontend, with Flask backend supporting form detection and bilingual support.
-Tech: JavaScript, Chrome API, Flask, Bootstrap
-GitHub: https://github.com/anilbk10/ease_form
+Document Q&A, RAG (Python, LangChain, Chroma, Gemini)
+Retrieval-augmented question answering with recursive, semantic and agentic chunking and conversation-aware retrieval.
+https://github.com/anilbk10/RAG
 
-IMS System
-Inventory Management System built with modern technologies. A comprehensive solution for managing inventory operations efficiently with a user-friendly interface.
-Tech: MERN Stack, React, Node.js, MongoDB
+Nepal Forms Assistant (JavaScript, Chrome API, Flask, Bootstrap)
+Chrome extension that detects Nepali government forms, fills them from saved details and explains fields. Team of three.
+https://github.com/anilbk10/ease_form
 
-Other Projects:
-- Weather App
-- Path Finder
-- Music Player
+AWS practice exam (React, Vite, JavaScript)
+Quiz app with 300 practice questions for the AWS Solutions Architect - Associate exam.
+https://anilbk10.github.io/Solutions-Architect-Practice-Exam/
 
-ATTRIBUTES
-- Problem-solving skills
-- Team-oriented and collaborative
-- Good communication skills
-- Quick learner
+Dincharya (React, TypeScript, Vite, Recharts)
+Habit tracker with trends, a yearly activity view and a monthly review. All data stays in the browser.
+https://github.com/anilbk10/Dincharya
 
-TECHNOLOGIES
-- MERN Stack (MongoDB, Express, React, Node.js,Nest.js)
-- Intermediate: C++, Python
-- Basic: C, Java
-- Languages: C, C++, JavaScript, Java, TypeScript, Python
-- Frontend: React, HTML/CSS, Bootstrap, Tailwind CSS
-- Backend: Nest.js, Node.js, Express.js, Flask
-- Database: MongoDB
+SKILLS
+Languages: JavaScript, TypeScript, Python, C++, Java, C
+Frontend: React, Tailwind CSS, Bootstrap, HTML, CSS
+Backend: Node.js, Express.js, NestJS, Flask, Django, MongoDB
+Machine learning: NumPy, pandas, scikit-learn, LangChain, Chroma
+Cloud: AWS
 
-CERTIFICATIONS
-- AWS Certified Solutions Architect – Associate (SAA-C03)
-
+CERTIFICATES
+AWS Certified Solutions Architect - Associate, Amazon Web Services (July 2025, valid to July 2028)
+Coding & Programming, Samsung Innovation Campus (December 2024 - June 2025)
+Supervised Machine Learning: Regression and Classification, DeepLearning.AI and Stanford Online (May 2025)
+Delta: Full Stack Web Development, Apna College

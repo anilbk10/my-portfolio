@@ -7,8 +7,7 @@ import { defineConfig } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 
 export default defineConfig(({ command }) => ({
-  // jsx-loc and the Manus runtime are editor tooling: keep them out of production builds,
-  // where the Manus runtime alone added ~360 KB inline to index.html.
+  // Editor tooling only: the Manus runtime would add ~360 KB to index.html in production
   plugins: [
     react(),
     tailwindcss(),

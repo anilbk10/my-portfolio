@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Source of client/public/anil-bk-resume.pdf. Edit, then run: npm run resume -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Anil BK - Résumé</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;700&display=block" />
+    <style>
+      @page { size: A4; margin: 12mm 14mm; }
+      :root { color-scheme: light; }
+      * { margin: 0; box-sizing: border-box; }
+      body { background: #fff; color: #1f1a17; font: 9.4pt/1.42 "Inter", sans-serif; }
+      h1 { font: 600 24pt/1.1 "Playfair Display", serif; }
+      h2 { margin: 1.1em 0 .4em; padding-bottom: .15em; border-bottom: 1px solid #cbbba3; color: #7a5220; font-size: 11pt; }
+      a { color: inherit; text-decoration: underline; text-decoration-color: #cbbba3; text-underline-offset: .2em; }
+      .role { font-size: 11pt; margin-top: 2pt; }
+      .contact { display: flex; flex-wrap: wrap; gap: 0 11pt; margin-top: 4pt; font-size: 8.8pt; }
+      .row { display: flex; justify-content: space-between; gap: 18pt; }
+      .row > :last-child:not(:first-child) { flex: none; color: #5f5148; }
+      .item + .item { margin-top: .45em; }
+    </style>
+  </head>
+  <body>
+    <h1>Anil BK</h1>
+    <p class="role">Computer Engineering student and full-stack developer</p>
+    <p class="contact">
+      <span>Lalitpur, Nepal</span>
+      <a href="tel:+9779867525552">9867525552</a>
+      <a href="mailto:abk33916@gmail.com">abk33916@gmail.com</a>
+      <a href="https://www.anil-bk.com.np">anil-bk.com.np</a>
+      <a href="https://github.com/anilbk10">github.com/anilbk10</a>
+      <a href="https://www.linkedin.com/in/anilbk1">linkedin.com/in/anilbk1</a>
+    </p>
+
+    <h2>Education</h2>
+    <div class="row"><p><b>B.E. in Computer Engineering</b> (fourth year), Pulchowk Campus, IOE, Lalitpur</p><p>2023 – present</p></div>
+    <div class="row"><p><b>+2, Computer Science</b>, Siddhartha Secondary School, Butwal</p><p>2020 – 2022</p></div>
+
+    <h2>Leadership</h2>
+    <div class="row"><p><b>Project Manager</b>, LOCUS 2027</p><a href="https://www.locus.com.np">locus.com.np</a></div>
+    <p>Plan and coordinate projects and teams for the annual technology festival of Pulchowk Campus, IOE.</p>
+
+    <h2>Projects</h2>
+    <div class="item">
+      <div class="row"><p><b>SVM from scratch</b>, Python, NumPy, scikit-learn, Django</p><a href="https://github.com/anilbk10/-Heart-Disease-Prediction">Code</a></div>
+      <p>Wrote linear and RBF-kernel support vector machines in NumPy; both match scikit-learn on the UCI Heart Disease test split (RBF: 82.0% accuracy, 0.97 recall). Served through a Django app.</p>
+    </div>
+    <div class="item">
+      <div class="row"><p><b>HotelHub</b>, Node.js, Express.js, MongoDB, EJS, Passport.js</p><a href="https://hotelhub-86n8.onrender.com/listings">Live demo</a></div>
+      <p>Full-stack MVC app for listing and reviewing hotels, with Passport.js authentication, Joi validation and Cloudinary photo uploads. Deployed on Render.</p>
+    </div>
+    <div class="item">
+      <div class="row"><p><b>Document Q&amp;A (RAG)</b>, Python, LangChain, Chroma, Gemini</p><a href="https://github.com/anilbk10/RAG">Code</a></div>
+      <p>Retrieval-augmented question answering with recursive, semantic and agentic chunking, a Chroma vector store and conversation-aware retrieval; extended to PDFs with tables and images.</p>
+    </div>
+    <div class="item">
+      <div class="row"><p><b>Nepal Forms Assistant</b>, JavaScript, Chrome API, Flask, Bootstrap</p><a href="https://github.com/anilbk10/ease_form">Code</a></div>
+      <p>Chrome extension that detects Nepali government forms, fills them from saved details and explains fields in Nepali or English. Team of three.</p>
+    </div>
+    <div class="item">
+      <div class="row"><p><b>AWS practice exam</b>, React, Vite, JavaScript</p><a href="https://anilbk10.github.io/Solutions-Architect-Practice-Exam/">Live demo</a></div>
+      <p>Free quiz app with 300 practice questions for the AWS Solutions Architect – Associate exam.</p>
+    </div>
+    <div class="item">
+      <div class="row"><p><b>Dincharya</b>, React, TypeScript, Vite, Recharts</p><a href="https://github.com/anilbk10/Dincharya">Code</a></div>
+      <p>Habit tracker with a yearly activity view, trends and a monthly review. All data stays in the browser.</p>
+    </div>
+
+    <h2>Skills</h2>
+    <p><b>Languages:</b> JavaScript, TypeScript, Python, C++, Java, C</p>
+    <p><b>Frontend:</b> React, Tailwind CSS, Bootstrap, HTML, CSS</p>
+    <p><b>Backend:</b> Node.js, Express.js, NestJS, Flask, Django, MongoDB</p>
+    <p><b>Machine learning:</b> NumPy, pandas, scikit-learn, LangChain, Chroma</p>
+    <p><b>Cloud:</b> AWS</p>
+
+    <h2>Certificates</h2>
+    <div class="row"><p><b>AWS Certified Solutions Architect – Associate</b>, Amazon Web Services</p><p>July 2025, valid to July 2028</p></div>
+    <div class="row"><p><b>Coding &amp; Programming</b>, Samsung Innovation Campus</p><p>December 2024 – June 2025</p></div>
+    <div class="row"><p><b>Supervised Machine Learning</b>, DeepLearning.AI and Stanford Online, on Coursera</p><p>May 2025</p></div>
+    <div class="row"><p><b>Delta: Full Stack Web Development</b>, Apna College</p></div>
+  </body>
+</html>
